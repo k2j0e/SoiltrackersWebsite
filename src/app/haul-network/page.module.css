@@ -101,7 +101,14 @@
   color: var(--st-ink-900);
   outline: none;
   width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
   transition: all 0.2s ease;
+}
+
+.field,
+.truckRow > * {
+  min-width: 0;
 }
 
 .field textarea {
