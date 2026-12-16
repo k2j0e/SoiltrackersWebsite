@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import HowItWorks from "./HowItWorks";
 import styles from "./page.module.css";
 
 const TRUCK_TYPES = [
@@ -79,25 +80,6 @@ const REASONS = [
     icon: "ri-user-voice-line",
     title: "Local, and a real person",
     text: "We are based in Richmond. You talk to Livia Dennison by phone, not to a call centre.",
-  },
-];
-
-const STEPS = [
-  {
-    title: "Tell us your trucks",
-    text: "Fill in the form below. It takes about two minutes.",
-  },
-  {
-    title: "Livia calls you",
-    text: "Within one business day, to go over your trucks, rates and questions.",
-  },
-  {
-    title: "Connect your trucks",
-    text: "Already run cameras or GPS? We connect them. If not, Livia goes through the options.",
-  },
-  {
-    title: "Say yes to the jobs you want",
-    text: "We call when a contractor needs trucks. You decide each time.",
   },
 ];
 
@@ -404,18 +386,8 @@ export default function HaulNetwork() {
         <section className={styles.section} id="how">
           <div className={styles.inner}>
             <div className={`st-sub-caps ${styles.kicker}`}>HOW IT WORKS</div>
-            <h2 className={styles.h2}>Four steps from this page to your first job.</h2>
-            <ol className={styles.steps}>
-              {STEPS.map((s, i) => (
-                <li key={s.title} className={styles.step}>
-                  <span className={styles.stepPin} aria-hidden="true">
-                    {i + 1}
-                  </span>
-                  <h3 className={styles.stepTitle}>{s.title}</h3>
-                  <p className={styles.stepText}>{s.text}</p>
-                </li>
-              ))}
-            </ol>
+            <h2 className={styles.h2}>From this page to your first job, in four stops.</h2>
+            <HowItWorks />
           </div>
         </section>
 

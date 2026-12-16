@@ -1,0 +1,762 @@
+.root {
+  margin-top: 44px;
+}
+
+/* ---------- Route and truck ---------- */
+.track {
+  --pad: 36px;
+  position: relative;
+  height: 96px;
+  margin-bottom: 28px;
+}
+
+.road,
+.roadFill {
+  position: absolute;
+  left: var(--pad);
+  top: 68px;
+  height: 6px;
+  border-radius: 3px;
+}
+
+.road {
+  right: var(--pad);
+  background: repeating-linear-gradient(
+    90deg,
+    var(--st-ink-150) 0 14px,
+    transparent 14px 24px
+  );
+}
+
+.roadFill {
+  width: calc(var(--p) * (100% - 2 * var(--pad)));
+  background: var(--st-success-bg);
+  box-shadow: 0 0 14px rgba(170, 221, 102, 0.7);
+  transition: width 1.3s cubic-bezier(0.45, 0.05, 0.25, 1);
+}
+
+.pin {
+  position: absolute;
+  top: 53px;
+  left: calc(var(--pad) + var(--i) * (100% - 2 * var(--pad)));
+  transform: translateX(-50%);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 3px solid var(--st-ink-150);
+  color: var(--st-ink-400);
+  font-family: var(--st-font-display);
+  font-weight: 800;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  transition: all 0.4s ease 0.6s;
+  z-index: 1;
+}
+
+.pinDone {
+  background: var(--st-brand-primary);
+  border-color: var(--st-brand-primary);
+  color: #ffffff;
+}
+
+.pinActive {
+  box-shadow: 0 0 0 7px rgba(170, 221, 102, 0.45);
+}
+
+.truck {
+  position: absolute;
+  top: 0;
+  left: calc(var(--pad) + var(--p) * (100% - 2 * var(--pad)));
+  transform: translateX(-50%);
+  width: 96px;
+  transition: left 1.3s cubic-bezier(0.45, 0.05, 0.25, 1);
+  z-index: 2;
+  filter: drop-shadow(0 6px 8px rgba(5, 25, 20, 0.22));
+}
+
+.truckSvg {
+  display: block;
+  width: 96px;
+  height: 52px;
+}
+
+.truckMoving {
+  animation: bob 0.26s ease-in-out 5;
+}
+
+.truckMoving .wheel {
+  animation: spin 0.433s linear 3;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-1.5px);
+  }
+}
+
+/* ---------- Body: steps + stage ---------- */
+.body {
+  display: grid;
+  grid-template-columns: 1.02fr 0.98fr;
+  gap: 28px;
+  align-items: stretch;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.item {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  box-sizing: border-box;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  background: #ffffff;
+  border: 1.5px solid var(--st-ink-100);
+  border-radius: var(--st-radius-lg);
+  padding: 18px 20px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.item:hover {
+  border-color: rgba(18, 91, 73, 0.35);
+}
+
+.item:focus-visible {
+  outline: 3px solid rgba(19, 156, 85, 0.4);
+  outline-offset: 2px;
+}
+
+.itemActive {
+  border-color: var(--st-brand-primary);
+  background: #f4faf6;
+  box-shadow: var(--st-shadow-card);
+}
+
+.itemNum {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--st-ink-50);
+  color: var(--st-ink-500);
+  font-family: var(--st-font-display);
+  font-weight: 800;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.itemActive .itemNum {
+  background: var(--st-brand-primary);
+  color: #ffffff;
+}
+
+.itemText {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.itemTag {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--st-success);
+}
+
+.itemTitle {
+  font-family: var(--st-font-display);
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--st-ink-900);
+  line-height: 1.25;
+}
+
+.itemDesc {
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--st-ink-600);
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.45s ease, opacity 0.35s ease, margin 0.3s ease;
+}
+
+.itemActive .itemDesc {
+  max-height: 120px;
+  opacity: 1;
+  margin-top: 4px;
+}
+
+.itemBar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 100%;
+  background: var(--st-success-bg);
+  transform-origin: left;
+  animation-name: grow;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* ---------- Stage ---------- */
+.stage {
+  background:
+    radial-gradient(520px 320px at 85% 0%, rgba(170, 221, 102, 0.18), transparent 60%),
+    var(--st-gradient-forest);
+  border-radius: var(--st-radius-xl);
+  padding: 30px;
+  min-height: 400px;
+  box-sizing: border-box;
+  color: #ffffff;
+  display: flex;
+  overflow: hidden;
+}
+
+.stageInner {
+  width: 100%;
+  display: flex;
+  animation: stageIn 0.5s ease both;
+}
+
+@keyframes stageIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.scene {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.sceneLabel {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--st-success-bg);
+}
+
+.sceneFoot {
+  margin-top: auto;
+  font-size: 15px;
+  font-weight: 600;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  animation: rise 0.5s ease forwards;
+}
+
+.sceneFoot i {
+  color: var(--st-success-bg);
+  font-size: 20px;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.d1 { animation-delay: 0.35s; }
+.d2 { animation-delay: 0.9s; }
+.d3 { animation-delay: 1.45s; }
+.d4 { animation-delay: 2.1s; }
+.d5 { animation-delay: 3s; }
+
+/* Scene 1: form */
+.formMock {
+  background: #ffffff;
+  border-radius: var(--st-radius-lg);
+  padding: 18px;
+  display: grid;
+  gap: 10px;
+  color: var(--st-ink-900);
+}
+
+.formLine {
+  display: grid;
+  grid-template-columns: 78px 1fr auto;
+  gap: 10px;
+  align-items: center;
+  background: #f4f8f5;
+  border: 1px solid var(--st-ink-100);
+  border-radius: var(--st-radius-md);
+  padding: 11px 12px;
+  font-size: 14px;
+  opacity: 0;
+  animation: rise 0.45s ease forwards;
+}
+
+.formLine span {
+  color: var(--st-ink-500);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.formLine strong {
+  font-weight: 700;
+  min-width: 0;
+}
+
+.formLine i {
+  color: var(--st-success);
+  font-size: 18px;
+}
+
+.mockBtn {
+  margin-top: 4px;
+  background: var(--st-brand-primary);
+  color: #ffffff;
+  border-radius: var(--st-radius-pill);
+  padding: 13px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 14.5px;
+  opacity: 0;
+  animation: rise 0.45s ease forwards, press 0.5s ease 2.75s;
+}
+
+@keyframes press {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(0.95);
+    background: var(--st-brand-primary-dark);
+  }
+}
+
+/* Scene 2: call */
+.callCard {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--st-radius-xl);
+  padding: 26px 20px 22px;
+  text-align: center;
+}
+
+.ringWrap {
+  position: relative;
+  width: 84px;
+  height: 84px;
+  margin: 0 auto 14px;
+}
+
+.avatar {
+  position: relative;
+  z-index: 1;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: var(--st-success-bg);
+  color: var(--st-brand-primary-dark);
+  font-family: var(--st-font-display);
+  font-weight: 900;
+  font-size: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--st-success-bg);
+  animation: ringOut 1.8s ease-out infinite;
+}
+
+.ring2 {
+  animation-delay: 0.9s;
+}
+
+@keyframes ringOut {
+  from {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  to {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+.callName {
+  font-family: var(--st-font-display);
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.callSub {
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.72);
+  margin-top: 2px;
+}
+
+.callActions {
+  display: flex;
+  justify-content: center;
+  gap: 34px;
+  margin-top: 18px;
+}
+
+.callDecline,
+.callAccept {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  color: #ffffff;
+}
+
+.callDecline {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.callDecline i {
+  transform: rotate(135deg);
+}
+
+.callAccept {
+  background: var(--st-success);
+  animation: shake 1.2s ease-in-out infinite;
+}
+
+@keyframes shake {
+  0%,
+  60%,
+  100% {
+    transform: rotate(0) scale(1);
+  }
+  10%,
+  30% {
+    transform: rotate(-12deg) scale(1.08);
+  }
+  20%,
+  40% {
+    transform: rotate(12deg) scale(1.08);
+  }
+}
+
+/* Scene 3: connect */
+.connect {
+  display: grid;
+  gap: 18px;
+}
+
+.connectTruck {
+  position: relative;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--st-radius-lg);
+  height: 118px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.connectTruck .truckSvg {
+  width: 132px;
+  height: 72px;
+}
+
+.signal {
+  position: absolute;
+  left: calc(50% + 42px);
+  top: 26px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--st-success-bg);
+  box-shadow: 0 0 0 0 rgba(170, 221, 102, 0.7);
+  animation: pulse 1.6s ease-out infinite;
+}
+
+.signal2 {
+  animation-delay: 0.8s;
+}
+
+@keyframes pulse {
+  to {
+    box-shadow: 0 0 0 22px rgba(170, 221, 102, 0);
+  }
+}
+
+.chips {
+  display: grid;
+  gap: 8px;
+}
+
+.chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--st-radius-md);
+  padding: 11px 14px;
+  font-size: 14.5px;
+  font-weight: 600;
+  opacity: 0;
+  animation: rise 0.45s ease forwards;
+}
+
+.chip i {
+  font-size: 18px;
+  color: var(--st-success-bg);
+}
+
+.chipLive {
+  background: var(--st-success-bg);
+  border-color: var(--st-success-bg);
+  color: var(--st-brand-primary-dark);
+}
+
+.chipLive i {
+  color: var(--st-brand-primary-dark);
+}
+
+/* Scene 4: job offer */
+.offer {
+  background: #ffffff;
+  border-radius: var(--st-radius-lg);
+  padding: 18px;
+  color: var(--st-ink-900);
+  display: grid;
+  gap: 14px;
+  animation: rise 0.45s ease 0.2s both;
+}
+
+.offerTop {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.offerTop i {
+  color: var(--st-brand-primary);
+  font-size: 26px;
+  line-height: 1;
+}
+
+.offerTop strong {
+  display: block;
+  font-family: var(--st-font-display);
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.offerTop span {
+  display: block;
+  font-size: 13.5px;
+  color: var(--st-ink-600);
+  margin-top: 2px;
+}
+
+.offerRate {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--st-success-tint);
+  border-radius: var(--st-radius-md);
+  padding: 11px 14px;
+  font-size: 14px;
+  color: var(--st-ink-700);
+}
+
+.offerRate strong {
+  font-family: var(--st-font-display);
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--st-brand-primary);
+}
+
+.offerBtns {
+  display: grid;
+  grid-template-columns: 0.7fr 1.3fr;
+  gap: 10px;
+}
+
+.offerNo,
+.offerYes {
+  border-radius: var(--st-radius-pill);
+  padding: 12px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 14.5px;
+}
+
+.offerNo {
+  border: 1.5px solid var(--st-ink-150);
+  color: var(--st-ink-600);
+}
+
+.offerYes {
+  background: var(--st-brand-primary);
+  color: #ffffff;
+  animation: press 0.5s ease 1.5s, glow 0.6s ease 1.9s forwards;
+}
+
+@keyframes glow {
+  to {
+    background: var(--st-success);
+    box-shadow: 0 0 0 6px rgba(19, 156, 85, 0.25);
+  }
+}
+
+/* ---------- CTA ---------- */
+.cta {
+  margin-top: 32px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.ctaBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--st-brand-primary);
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 700;
+  padding: 16px 28px;
+  border-radius: var(--st-radius-pill);
+  box-shadow: 0 4px 16px rgba(18, 91, 73, 0.3);
+  transition: all 0.25s ease;
+}
+
+.ctaBtn:hover {
+  background: var(--st-brand-primary-dark);
+  transform: translateY(-2px);
+}
+
+.ctaNote {
+  font-size: 14px;
+  color: var(--st-ink-500);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .body {
+    grid-template-columns: 1fr;
+  }
+  .stage {
+    order: -1;
+    min-height: 380px;
+  }
+}
+
+@media (max-width: 640px) {
+  .track {
+    --pad: 30px;
+    height: 88px;
+  }
+  .truck,
+  .truckSvg {
+    width: 76px;
+  }
+  .truckSvg {
+    height: 41px;
+  }
+  .road,
+  .roadFill {
+    top: 60px;
+  }
+  .pin {
+    top: 46px;
+    width: 34px;
+    height: 34px;
+  }
+  .stage {
+    padding: 22px;
+    min-height: 470px;
+  }
+  .formLine {
+    grid-template-columns: 64px 1fr auto;
+  }
+  .ctaBtn {
+    width: 100%;
+    justify-content: center;
+    box-sizing: border-box;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .truckMoving,
+  .truckMoving .wheel,
+  .ring,
+  .signal,
+  .callAccept {
+    animation: none;
+  }
+  .formLine,
+  .mockBtn,
+  .chip,
+  .sceneFoot,
+  .offer {
+    opacity: 1;
+  }
+}
